@@ -13,11 +13,14 @@ export type Project = {
 // Add projects here. Put image files in public/images/projects/.
 export const projects: Project[] = [
   {
-    title: "sySTIm",
+    title: "SYSTIM",
     description: "A school cleanliness reporting concept for identifying and reporting issues across classrooms and campus spaces.",
-    year: "2026",
-    category: "UI / UX",
+    year: "2026 - 2027",
+    category: "Web Development",
     tags: ["Product design", "Web"],
     featured: true,
+    image: "/public/images/SYSTIM_LOGIN.png",
+    liveUrl: "https://testing-tow.vercel.app",
   },
+  
 ];
