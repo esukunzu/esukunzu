@@ -6,6 +6,9 @@ const root = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   base: "./",
+  server: {
+    host: "0.0.0.0",
+  },
   build: {
     rollupOptions: {
       input: {
