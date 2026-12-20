@@ -1,3 +1,0 @@
-git add .
-git commit -m "update $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
-git push
