@@ -3,20 +3,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 <BaseLayout title="esukunzu" description="Quiet, functional, and considered things for the web.">
   <div class="page-wrapper">
-    <header class="nav">
-      <div class="nav-inner">
-        <a class="nav-mark" href="/">esukunzu</a>
-        <nav class="nav-links" aria-label="Main navigation">
-          <a href="/" aria-current="page">Home</a><a href="/about/">About</a><a href="/focus/">Focus</a><a href="/contact/">Contact</a>
-        </nav>
-      </div>
-    </header>
-    <main>
-      <section class="page-content">
+    <main class="home-main">
+      <section class="page-content home-content">
         <span class="eyebrow">Personal Site</span>
         <h1 class="hero-title">esukunzu</h1>
         <p class="hero-lead">Quiet, functional, and considered things for the web.</p>
-        <a class="explore-link" href="/about/">Explore <span aria-hidden="true">→</span></a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="/about/">About</a><a href="/portfolio/">Work</a><a href="/contact/">Contact</a>
+        </nav>
       </section>
     </main>
     <footer>
@@ -25,3 +19,41 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </footer>
   </div>
 </BaseLayout>
+
+<style>
+  .home-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 24px;
+    min-height: 0;
+  }
+  .home-content {
+    text-align: center;
+    min-height: auto;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    margin-top: 32px;
+  }
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .95rem;
+    font-weight: 400;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    transition: border-color .3s var(--ease-out);
+  }
+  .nav-links a:hover,
+  .nav-links a[aria-current="page"] {
+    border-color: var(--fg);
+    color: var(--fg);
+  }
+</style>
