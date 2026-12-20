@@ -1,0 +1,174 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/url";
+---
+
+<Base
+  title="esukunzu"
+  description="Personal site of Esukunzu — quiet, functional, and considered things for the web."
+  page="home"
+>
+  <canvas id="dot-bg" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="nav__mark" href={url()}>esukunzu</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">hello</p>
+      <h1 class="hero__title">i'm <em>esukunzu</em></h1>
+      <p class="hero__lead">
+        an aspiring upcoming multimedia art student and web developer based in the Philippines.
+      </p>
+
+      <div class="contact-stack">
+        <a href={url("about/")}>about</a>
+        <a href={url("portfolio/")}>portfolio</a>
+        <a href={url("contact/")}>contact</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import "../scripts/dot-background.ts";
+  </script>
+</Base>
+
+<style is:global>
+  /* The home page is a full-screen scene, so it has its own styles instead of the shared ones. */
+  :root {
+    --bg: #000000;
+    --fg: #ece7dc;
+    --muted: #8a857a;
+    --gold: #ffffff;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 300;
+  }
+
+  /* dot-plus canvas sits behind everything */
+  #dot-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* page chrome and content stay above the canvas */
+  .nav,
+  .hero {
+    position: relative;
+    z-index: 1;
+  }
+
+  .nav {
+    padding: 2rem clamp(1.5rem, 5vw, 4rem);
+  }
+
+  .nav__mark {
+    font-family: inline-flex;
+    font-size: 1.2em;
+    letter-spacing: 0.01em;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .hero {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+  }
+
+  .hero__copy {
+    max-width: 40rem;
+    /* let the hero text sit above the canvas but still allow the
+       background to react around it */
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero__title {
+    margin-top: 1rem;
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 9vw, 6rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+
+  .hero__title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero__lead {
+    margin-top: 1.5rem;
+    max-width: 32rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.6;
+  }
+
+  .contact-stack {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    /* links need to be clickable even though the copy block is not */
+    pointer-events: auto;
+  }
+
+  .contact-stack a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.8rem 1.2rem;
+    color: var(--fg);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.25s ease;
+  }
+
+  .contact-stack a:hover {
+    color: var(--gold);
+  }
+
+  .contact-stack a + a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.9rem;
+    bottom: 0.9rem;
+    width: 1px;
+    background: rgba(236, 231, 220, 0.14);
+  }
+</style>

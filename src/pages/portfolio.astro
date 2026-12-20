@@ -1,0 +1,139 @@
+---
+import Site from "../layouts/Site.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+import { url } from "../lib/url";
+---
+
+<Site
+  title="Portfolio — esukunzu"
+  description="Selected projects by Esukunzu: websites, creative-code experiments and other things made for the web."
+  page="portfolio"
+>
+  <main class="work">
+    <header class="work__head">
+      <p class="work__eyebrow reveal">portfolio</p>
+      <h1 class="section-title">
+        <span class="line-mask"><span>things i've</span></span>
+        <span class="line-mask"><span><em>made.</em></span></span>
+      </h1>
+      <p class="work__lead reveal">
+        A small, growing collection of websites and experiments. Each one started as curiosity and ended up
+        a little more deliberate than the last.
+      </p>
+    </header>
+
+    {
+      projects.length > 0 ? (
+        <ol class="work__grid">
+          {projects.map((project, index) => (
+            <ProjectCard project={project} index={index} />
+          ))}
+        </ol>
+      ) : (
+        <p class="work__empty reveal">Projects coming soon.</p>
+      )
+    }
+
+    <section class="work__cta reveal">
+      <p>have a project in mind?</p>
+      <a href={url("contact/")}>let's talk</a>
+    </section>
+  </main>
+</Site>
+
+<style>
+  .work {
+    padding: 9rem 0 4rem;
+  }
+
+  .work__head {
+    max-width: 46rem;
+    margin-bottom: clamp(3rem, 9vw, 6.5rem);
+  }
+
+  .work__eyebrow {
+    margin: 0 0 1.2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .work__lead {
+    max-width: 34rem;
+    margin: 0;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    line-height: 1.55;
+    color: #cfc9bb;
+  }
+
+  .work__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .work__empty {
+    padding: 3rem 1.5rem;
+    border: 1px dashed var(--line);
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .work__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem 2rem;
+    margin-top: clamp(5rem, 12vw, 9rem);
+    padding-top: 3rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .work__cta p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  .work__cta a {
+    position: relative;
+    font-family: "Instrument Serif", serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-style: italic;
+    line-height: 1.1;
+  }
+
+  .work__cta a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.1em;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .work__cta a:hover::after,
+  .work__cta a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 900px) {
+    .work {
+      padding-top: 7.5rem;
+    }
+
+    .work__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

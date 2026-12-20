@@ -1,0 +1,214 @@
+/* Shared styles for the About, Portfolio and Contact pages.
+   (The home page is a standalone full-screen scene and has its own styles.) */
+
+:root {
+  --bg: #080808;
+  --fg: #ece7dc;
+  --muted: #8d887c;
+  --line: rgba(236, 231, 220, 0.12);
+  --gold: #c4a574;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Outfit, system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ---------- Page chrome ---------- */
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 0%;
+  z-index: 50;
+  background: var(--fg);
+  transform-origin: left;
+}
+
+.cursor {
+  display: none;
+}
+
+@media (pointer: fine) {
+  .cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--fg);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 60;
+    mix-blend-mode: difference;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.35rem 6vw 1.8rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+  color: var(--muted);
+  background: linear-gradient(to bottom, var(--bg) 65%, transparent);
+}
+
+.nav__mark {
+  color: var(--fg);
+}
+
+.nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem 1.4rem;
+}
+
+.nav__links a {
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+}
+
+.nav__links a:hover,
+.nav__links a[aria-current="page"] {
+  color: var(--fg);
+}
+
+/* Wipe that covers the screen while navigating between pages. */
+.transition {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: var(--bg);
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+main {
+  width: min(1120px, 88vw);
+  margin: 0 auto;
+  flex: 1;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  width: min(1120px, 88vw);
+  margin: 0 auto;
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+/* ---------- Simple text pages (contact) ---------- */
+
+.page {
+  width: min(760px, 88vw);
+  min-height: calc(100svh - 9rem);
+  margin: 0 auto;
+  padding: 8.5rem 0 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.page--contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.section-title {
+  margin: 0 0 2.5rem;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(3rem, 8vw, 6.4rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+/* Each line of a big title is masked so it can slide up into view. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.line-mask span {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .nav {
+    align-items: flex-start;
+  }
+
+  .page,
+  .footer,
+  main {
+    width: min(100vw - 2rem, 42rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none;
+  }
+}

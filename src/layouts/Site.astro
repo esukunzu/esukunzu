@@ -1,0 +1,54 @@
+---
+// Layout for the About, Portfolio and Contact pages: top nav, footer, the
+// cursor / progress bar / grain overlays, and the shared animation script.
+import Base from "./Base.astro";
+import "../styles/global.css";
+import { url } from "../lib/url";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Which nav item is highlighted. */
+  page: "about" | "portfolio" | "contact";
+}
+
+const { title, description, page } = Astro.props;
+
+const links = [
+  { key: "about", href: "about/" },
+  { key: "portfolio", href: "portfolio/" },
+  { key: "contact", href: "contact/" },
+];
+const year = new Date().getFullYear();
+---
+
+<Base title={title} description={description} page={page}>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="transition" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__mark" href={url()}>esukunzu</a>
+    <nav class="nav__links" aria-label="Pages">
+      {
+        links.map((link) => (
+          <a href={url(link.href)} aria-current={link.key === page ? "page" : undefined}>
+            {link.key}
+          </a>
+        ))
+      }
+    </nav>
+  </header>
+
+  <slot />
+
+  <footer class="footer">
+    <p>© {year} esukunzu</p>
+    <p>{page} // {year}</p>
+  </footer>
+
+  <script>
+    import "../scripts/site.ts";
+  </script>
+</Base>

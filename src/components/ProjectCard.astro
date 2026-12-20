@@ -1,0 +1,304 @@
+---
+// One project on the Portfolio page. Rendered from an entry in src/data/projects.ts.
+import { Image } from "astro:assets";
+import { getProjectImage, isExternal, type Project } from "../lib/projects";
+import { url } from "../lib/url";
+
+interface Props {
+  project: Project;
+  /** Position in the list, used for the "01", "02" numbering. */
+  index: number;
+}
+
+const { project, index } = Astro.props;
+
+const image = getProjectImage(project);
+const number = String(index + 1).padStart(2, "0");
+const meta = [project.year, project.status].filter(Boolean).join(" · ");
+
+const links = (project.links ?? []).map((link) => ({
+  label: link.label,
+  href: url(link.href),
+  external: isExternal(link.href),
+}));
+const primary = links[0];
+
+// The image opens the first link, if there is one.
+const Media = primary ? "a" : "div";
+const mediaProps = primary
+  ? {
+      href: primary.href,
+      target: primary.external ? "_blank" : undefined,
+      rel: primary.external ? "noreferrer noopener" : undefined,
+      // The same link is listed as text below, so keep it out of the tab order.
+      tabindex: -1,
+      "aria-hidden": true,
+    }
+  : {};
+
+const sizes = project.featured
+  ? "(max-width: 900px) 88vw, 680px"
+  : "(max-width: 900px) 88vw, 540px";
+---
+
+<li class:list={["card", "reveal", { "card--featured": project.featured }]}>
+  <Media class="card__media" {...mediaProps}>
+    {
+      image ? (
+        <Image
+          src={image}
+          alt={project.imageAlt ?? `Preview of ${project.title}`}
+          widths={[480, 800, 1200]}
+          sizes={sizes}
+          loading="lazy"
+        />
+      ) : (
+        <span class="card__placeholder" aria-hidden="true">
+          <span>{number}</span>
+        </span>
+      )
+    }
+  </Media>
+
+  <div class="card__body">
+    <div class="card__meta">
+      <span>{number}</span>
+      {meta && <span>{meta}</span>}
+    </div>
+
+    <h2 class="card__title">{project.title}</h2>
+    <p class="card__desc">{project.description}</p>
+
+    {
+      project.tags && project.tags.length > 0 && (
+        <ul class="card__tags" aria-label="Tags">
+          {project.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      links.length > 0 && (
+        <ul class="card__links">
+          {links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noreferrer noopener" : undefined}
+              >
+                {link.label}
+                <span class="card__arrow" aria-hidden="true">
+                  {link.external ? "↗" : "→"}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</li>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  /* On wide screens a featured card spans the grid, image beside the text. */
+  @media (min-width: 901px) {
+    .card--featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: end;
+    }
+  }
+
+  /* ----- Image / placeholder ----- */
+
+  .card__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--line);
+    background: #0d0d0d;
+  }
+
+  .card__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease);
+  }
+
+  .card:hover .card__media :global(img) {
+    transform: scale(1.04);
+  }
+
+  /* Soft gold glow that fades in on hover. */
+  .card__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, rgba(196, 165, 116, 0.16), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+  }
+
+  .card:hover .card__media::after,
+  .card__media:focus-visible::after {
+    opacity: 1;
+  }
+
+  /* The home page's plus-sign motif, used when a project has no image yet.
+     The signs fade out toward the middle so the number sits on clear space. */
+  .card__placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .card__placeholder::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 17v14M17 24h14' stroke='%23ece7dc' stroke-opacity='.22' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+    background-size: 48px 48px;
+    background-position: center;
+    -webkit-mask-image: radial-gradient(ellipse at center, transparent 8%, #000 55%);
+    mask-image: radial-gradient(ellipse at center, transparent 8%, #000 55%);
+  }
+
+  .card__placeholder span {
+    position: relative;
+    font-family: "Instrument Serif", serif;
+    font-size: clamp(2.6rem, 7vw, 4.6rem);
+    font-style: italic;
+    line-height: 1;
+    color: rgba(236, 231, 220, 0.55);
+    transition: color 0.5s var(--ease);
+  }
+
+  .card:hover .card__placeholder span {
+    color: var(--gold);
+  }
+
+  /* ----- Text ----- */
+
+  .card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .card__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .card__title {
+    margin: 0;
+    font-family: "Instrument Serif", serif;
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .card:hover .card__title {
+    font-style: italic;
+  }
+
+  .card__desc {
+    max-width: 36rem;
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 0.2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card__tags li {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.75rem;
+    margin: 0.3rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: "Instrument Serif", serif;
+    font-size: 1.3rem;
+    font-style: italic;
+  }
+
+  .card__links a {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35em;
+  }
+
+  .card__links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.1em;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .card__links a:hover::after,
+  .card__links a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .card__arrow {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 0.75em;
+    font-style: normal;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .card__links a:hover .card__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  a:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 4px;
+  }
+</style>
