@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Journey — esukunzu</title>
+    <title>Portfolio — esukunzu</title>
     <meta
       name="description"
-      content="The creative journey of Esukunzu — curiosity, craft, and the work that keeps evolving."
+      content="The creative portfolio of Esukunzu — curiosity, craft, and the work that keeps evolving."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,33 +19,33 @@
     <link rel="stylesheet" crossorigin href="../assets/main-Wg6qmwwQ.css" />
     <style>
       :root {
-        --journey-bg: #0b0b0c;
-        --journey-line: rgba(255, 255, 255, 0.14);
-        --journey-text: #f5efe8;
-        --journey-muted: rgba(245, 239, 232, 0.62);
-        --journey-accent: #d1b38a;
-        --journey-pill-bg: rgba(209, 179, 138, 0.08);
+        --portfolio-bg: #0b0b0c;
+        --portfolio-line: rgba(255, 255, 255, 0.14);
+        --portfolio-text: #f5efe8;
+        --portfolio-muted: rgba(245, 239, 232, 0.62);
+        --portfolio-accent: #d1b38a;
+        --portfolio-pill-bg: rgba(209, 179, 138, 0.08);
       }
 
-      body[data-page="journey"] {
-        background: var(--journey-bg);
-        color: var(--journey-text);
+      body[data-page="portfolio"] {
+        background: var(--portfolio-bg);
+        color: var(--portfolio-text);
       }
 
-      body[data-page="journey"] .nav {
-        border-bottom-color: var(--journey-line);
+      body[data-page="portfolio"] .nav {
+        border-bottom-color: var(--portfolio-line);
       }
 
-      body[data-page="journey"] .nav a,
-      body[data-page="journey"] .footer,
-      body[data-page="journey"] .footer p {
-        color: var(--journey-muted);
+      body[data-page="portfolio"] .nav a,
+      body[data-page="portfolio"] .footer,
+      body[data-page="portfolio"] .footer p {
+        color: var(--portfolio-muted);
       }
 
-      body[data-page="journey"] .nav__mark,
-      body[data-page="journey"] .nav__links a,
-      body[data-page="journey"] .nav__links a[aria-current="page"] {
-        color: var(--journey-text);
+      body[data-page="portfolio"] .nav__mark,
+      body[data-page="portfolio"] .nav__links a,
+      body[data-page="portfolio"] .nav__links a[aria-current="page"] {
+        color: var(--portfolio-text);
       }
 
       /* Chapter indicator, fixed top-right */
@@ -56,12 +56,12 @@
         z-index: 30;
         font-size: 0.72rem;
         letter-spacing: 0.16em;
-        color: var(--journey-muted);
+        color: var(--portfolio-muted);
         pointer-events: none;
       }
 
       .chapter-badge span {
-        color: var(--journey-accent);
+        color: var(--portfolio-accent);
         font-weight: 500;
         transition: opacity 0.25s ease;
       }
@@ -72,26 +72,26 @@
         }
       }
 
-      .journey-shell {
+      .portfolio-shell {
         width: min(1080px, 88vw);
         margin: 0 auto;
         padding: 8rem 0 2rem;
       }
 
       /* Hero */
-      .journey-hero {
+      .portfolio-hero {
         text-align: center;
         padding-bottom: 5rem;
       }
 
-      .journey-kicker {
+      .portfolio-kicker {
         margin: 0 0 1.25rem;
-        color: var(--journey-accent);
+        color: var(--portfolio-accent);
         letter-spacing: 0.16em;
         font-size: 0.75rem;
       }
 
-      .journey-title {
+      .portfolio-title {
         margin: 0;
         font-family: "Instrument Serif", Georgia, serif;
         font-size: clamp(3.4rem, 7.5vw, 6.4rem);
@@ -100,32 +100,32 @@
         font-weight: 400;
       }
 
-      .journey-title em {
-        color: var(--journey-accent);
+      .portfolio-title em {
+        color: var(--portfolio-accent);
         font-style: italic;
       }
 
-      .journey-lead {
+      .portfolio-lead {
         max-width: 32rem;
         margin: 1.75rem auto 0;
-        color: var(--journey-muted);
+        color: var(--portfolio-muted);
         font-size: clamp(1rem, 1.4vw, 1.15rem);
         line-height: 1.7;
       }
 
-      .journey-scrollcue {
+      .portfolio-scrollcue {
         margin-top: 4rem;
-        color: var(--journey-muted);
+        color: var(--portfolio-muted);
         font-size: 0.75rem;
         letter-spacing: 0.14em;
       }
 
-      .journey-scrollcue__line {
+      .portfolio-scrollcue__line {
         display: block;
         width: 1px;
         height: 3rem;
         margin: 0.9rem auto 0;
-        background: linear-gradient(var(--journey-accent), transparent);
+        background: linear-gradient(var(--portfolio-accent), transparent);
       }
 
       /* Timeline */
@@ -141,7 +141,7 @@
         top: 0;
         bottom: 0;
         width: 1px;
-        background: var(--journey-line);
+        background: var(--portfolio-line);
         transform: translateX(-50%);
       }
 
@@ -151,7 +151,7 @@
         top: 0;
         bottom: 0;
         width: 1px;
-        background: var(--journey-accent);
+        background: var(--portfolio-accent);
         box-shadow: 0 0 8px rgba(209, 179, 138, 0.5);
         transform: translateX(-50%) scaleY(0);
         transform-origin: top;
@@ -195,23 +195,23 @@
 
       .timeline-entry p {
         margin: 0 0 1.25rem;
-        color: var(--journey-muted);
+        color: var(--portfolio-muted);
         font-size: 1.02rem;
         line-height: 1.75;
       }
 
       .timeline-entry code {
         padding: 0.1rem 0.45rem;
-        border: 1px solid var(--journey-line);
+        border: 1px solid var(--portfolio-line);
         border-radius: 4px;
         font-family: ui-monospace, "SF Mono", Menlo, monospace;
         font-size: 0.85em;
-        color: var(--journey-text);
+        color: var(--portfolio-text);
       }
 
       .timeline-tag {
         font-size: 0.75rem;
-        color: var(--journey-muted);
+        color: var(--portfolio-muted);
         opacity: 0.75;
       }
 
@@ -221,24 +221,24 @@
         top: 50%;
         transform: translate(-50%, -50%);
         padding: 0.35rem 0.9rem;
-        border: 1px solid var(--journey-line);
+        border: 1px solid var(--portfolio-line);
         border-radius: 999px;
-        background: var(--journey-bg);
+        background: var(--portfolio-bg);
         font-size: 0.85rem;
         letter-spacing: 0.04em;
-        color: var(--journey-muted);
+        color: var(--portfolio-muted);
         transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
         white-space: nowrap;
       }
 
       .timeline-entry.is-active .timeline-pill {
-        color: var(--journey-accent);
-        border-color: var(--journey-accent);
-        background: var(--journey-pill-bg);
+        color: var(--portfolio-accent);
+        border-color: var(--portfolio-accent);
+        background: var(--portfolio-pill-bg);
       }
 
       @media (max-width: 700px) {
-        .journey-shell {
+        .portfolio-shell {
           width: min(92vw, 42rem);
           padding-top: 6rem;
         }
@@ -270,18 +270,18 @@
       }
 
       /* Archives */
-      .journey-archives {
+      .portfolio-archives {
         padding: 5rem 0 2rem;
-        border-top: 1px solid var(--journey-line);
+        border-top: 1px solid var(--portfolio-line);
       }
 
-      .journey-archives__head {
+      .portfolio-archives__head {
         max-width: 32rem;
         margin: 0 auto 3rem;
         text-align: center;
       }
 
-      .journey-archives__head h2 {
+      .portfolio-archives__head h2 {
         margin: 0.6rem 0 1rem;
         font-family: "Instrument Serif", Georgia, serif;
         font-size: clamp(2rem, 3.6vw, 2.9rem);
@@ -289,23 +289,23 @@
         letter-spacing: -0.03em;
       }
 
-      .journey-archives__head p {
-        color: var(--journey-muted);
+      .portfolio-archives__head p {
+        color: var(--portfolio-muted);
         font-size: 1rem;
         line-height: 1.7;
         margin: 0;
       }
 
-      .journey-influences {
+      .portfolio-influences {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 1rem;
       }
 
-      .journey-influence {
+      .portfolio-influence {
         cursor: pointer;
         background: transparent;
-        border: 1px solid var(--journey-line);
+        border: 1px solid var(--portfolio-line);
         border-radius: 10px;
         padding: 1.6rem 1.25rem;
         text-align: center;
@@ -314,39 +314,39 @@
         transition: border-color 0.25s ease, background 0.25s ease;
       }
 
-      .journey-influence:hover {
+      .portfolio-influence:hover {
         border-color: rgba(209, 179, 138, 0.4);
       }
 
-      .journey-influence.is-selected {
-        border-color: var(--journey-accent);
-        background: var(--journey-pill-bg);
+      .portfolio-influence.is-selected {
+        border-color: var(--portfolio-accent);
+        background: var(--portfolio-pill-bg);
       }
 
-      .journey-influence h3 {
+      .portfolio-influence h3 {
         margin: 0 0 0.3rem;
         font-size: 1.05rem;
         font-weight: 500;
       }
 
-      .journey-influence.is-selected h3 {
-        color: var(--journey-accent);
+      .portfolio-influence.is-selected h3 {
+        color: var(--portfolio-accent);
       }
 
-      .journey-influence span {
-        color: var(--journey-muted);
+      .portfolio-influence span {
+        color: var(--portfolio-muted);
         font-size: 0.8rem;
       }
 
-      .journey-quote {
+      .portfolio-quote {
         max-width: 42rem;
         margin: 3rem auto 0;
         padding-left: 1.5rem;
-        border-left: 2px solid var(--journey-accent);
+        border-left: 2px solid var(--portfolio-accent);
         min-height: 7rem;
       }
 
-      .journey-quote blockquote {
+      .portfolio-quote blockquote {
         margin: 0;
         font-family: "Instrument Serif", Georgia, serif;
         font-size: clamp(1.4rem, 2.4vw, 1.85rem);
@@ -354,30 +354,30 @@
         letter-spacing: -0.01em;
       }
 
-      .journey-quote cite {
+      .portfolio-quote cite {
         display: block;
         margin-top: 1rem;
         font-style: normal;
         letter-spacing: 0.1em;
         font-size: 0.75rem;
-        color: var(--journey-muted);
+        color: var(--portfolio-muted);
       }
 
       @media (max-width: 700px) {
-        .journey-influences {
+        .portfolio-influences {
           grid-template-columns: repeat(2, 1fr);
         }
       }
 
       /* Closing */
-      .journey-closing {
+      .portfolio-closing {
         margin-top: 6rem;
         padding: 4rem 0;
         text-align: center;
-        border-top: 1px solid var(--journey-line);
+        border-top: 1px solid var(--portfolio-line);
       }
 
-      .journey-closing h2 {
+      .portfolio-closing h2 {
         margin: 0 0 1.5rem;
         font-family: "Instrument Serif", Georgia, serif;
         font-style: italic;
@@ -386,30 +386,30 @@
         letter-spacing: -0.02em;
       }
 
-      .journey-signature {
-        color: var(--journey-accent);
+      .portfolio-signature {
+        color: var(--portfolio-accent);
         font-size: 0.9rem;
         letter-spacing: 0.04em;
       }
 
-      .journey-links {
+      .portfolio-links {
         margin-top: 3rem;
         padding-top: 2rem;
         text-align: center;
-        border-top: 1px solid var(--journey-line);
+        border-top: 1px solid var(--portfolio-line);
       }
 
-      .journey-links a {
+      .portfolio-links a {
         display: inline-block;
         margin: 0 0.9rem;
         letter-spacing: 0.04em;
         font-size: 0.85rem;
-        color: var(--journey-text);
+        color: var(--portfolio-text);
       }
     </style>
   </head>
 
-  <body data-page="journey">
+  <body data-page="portfolio">
     <div class="cursor" aria-hidden="true"></div>
     <div class="progress" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
@@ -422,22 +422,22 @@
           <a class="nav__mark" href="../">esukunzu</a>
           <nav class="nav__links" aria-label="Pages">
             <a href="../about/">about</a>
-            <a href="./" aria-current="page">journey</a>
+            <a href="./" aria-current="page">portfolio</a>
             <a href="../contact/">contact</a>
           </nav>
         </header>
 
-        <main class="journey-shell">
-      <section class="journey-hero">
-        <p class="journey-kicker reveal">Memoir &amp; evolution</p>
-        <h1 class="journey-title reveal">The Unfiltered<br /><em>Path.</em></h1>
-        <p class="journey-lead reveal">
+        <main class="portfolio-shell">
+      <section class="portfolio-hero">
+        <p class="portfolio-kicker reveal">Memoir &amp; evolution</p>
+        <h1 class="portfolio-title reveal">The Unfiltered<br /><em>Path.</em></h1>
+        <p class="portfolio-lead reveal">
           How curiosity turned into craft, and how each small experiment kept becoming
           a more deliberate way of making.
         </p>
-        <p class="journey-scrollcue reveal">
+        <p class="portfolio-scrollcue reveal">
           Scroll to read
-          <span class="journey-scrollcue__line"></span>
+          <span class="portfolio-scrollcue__line"></span>
         </p>
       </section>
 
@@ -505,9 +505,9 @@
         </article>
       </div>
 
-      <section class="journey-archives" data-chapter="PRESENT">
-        <div class="journey-archives__head reveal">
-          <p class="journey-kicker">The archives</p>
+      <section class="portfolio-archives" data-chapter="PRESENT">
+        <div class="portfolio-archives__head reveal">
+          <p class="portfolio-kicker">The archives</p>
           <h2>Guiding frequencies.</h2>
           <p>
             People and ideas that shaped how I think about craft, focus, and finishing what I start.
@@ -515,9 +515,9 @@
           </p>
         </div>
 
-        <div class="journey-influences reveal" id="influenceGrid">
+        <div class="portfolio-influences reveal" id="influenceGrid">
           <button
-            class="journey-influence is-selected"
+            class="portfolio-influence is-selected"
             data-quote="Add a short line here about what this person or idea taught you, and why it stuck."
             data-name="Name one"
           >
@@ -525,7 +525,7 @@
             <span>Role or lesson</span>
           </button>
           <button
-            class="journey-influence"
+            class="portfolio-influence"
             data-quote="Add a short line here about what this person or idea taught you, and why it stuck."
             data-name="Name two"
           >
@@ -533,7 +533,7 @@
             <span>Role or lesson</span>
           </button>
           <button
-            class="journey-influence"
+            class="portfolio-influence"
             data-quote="Add a short line here about what this person or idea taught you, and why it stuck."
             data-name="Name three"
           >
@@ -541,7 +541,7 @@
             <span>Role or lesson</span>
           </button>
           <button
-            class="journey-influence"
+            class="portfolio-influence"
             data-quote="Add a short line here about what this person or idea taught you, and why it stuck."
             data-name="Name four"
           >
@@ -549,7 +549,7 @@
             <span>Role or lesson</span>
           </button>
           <button
-            class="journey-influence"
+            class="portfolio-influence"
             data-quote="Add a short line here about what this person or idea taught you, and why it stuck."
             data-name="Name five"
           >
@@ -557,7 +557,7 @@
             <span>Role or lesson</span>
           </button>
           <button
-            class="journey-influence"
+            class="portfolio-influence"
             data-quote="Add a short line here about what this person or idea taught you, and why it stuck."
             data-name="Name six"
           >
@@ -566,7 +566,7 @@
           </button>
         </div>
 
-        <div class="journey-quote reveal">
+        <div class="portfolio-quote reveal">
           <blockquote id="quoteText">
             Add a short line here about what this person or idea taught you, and why it stuck.
           </blockquote>
@@ -574,12 +574,12 @@
         </div>
       </section>
 
-      <div class="journey-closing reveal">
+      <div class="portfolio-closing reveal">
         <h2>Write your own story.</h2>
-        <p class="journey-signature">.... from esukunzu</p>
+        <p class="portfolio-signature">.... from esukunzu</p>
       </div>
 
-      <div class="journey-links reveal">
+      <div class="portfolio-links reveal">
         <a href="../about/">about</a>
         <a href="../contact/">contact</a>
         <a href="../">home</a>
@@ -588,7 +588,7 @@
 
     <footer class="footer">
       <p>© 2026 esukunzu</p>
-      <p>journey // 2026</p>
+      <p>portfolio // 2026</p>
     </footer>
       </div>
     </div>
@@ -608,7 +608,7 @@
       }
 
       // Archive card click -> swap quote
-      const influenceButtons = document.querySelectorAll(".journey-influence");
+      const influenceButtons = document.querySelectorAll(".portfolio-influence");
       const quoteText = document.getElementById("quoteText");
       const quoteCite = document.getElementById("quoteCite");
 
@@ -680,7 +680,7 @@
           });
         });
 
-        gsap.from(".journey-hero .reveal", {
+        gsap.from(".portfolio-hero .reveal", {
           y: 24,
           opacity: 0,
           duration: 0.9,
@@ -701,13 +701,13 @@
           });
         });
 
-        gsap.from(".journey-archives__head", {
+        gsap.from(".portfolio-archives__head", {
           y: 30,
           opacity: 0,
           duration: 0.9,
           ease: "power3.out",
           scrollTrigger: {
-            trigger: ".journey-archives",
+            trigger: ".portfolio-archives",
             start: "top 85%",
           },
         });
@@ -723,13 +723,13 @@
           },
         });
 
-        gsap.from(".journey-closing", {
+        gsap.from(".portfolio-closing", {
           y: 30,
           opacity: 0,
           duration: 0.9,
           ease: "power3.out",
           scrollTrigger: {
-            trigger: ".journey-closing",
+            trigger: ".portfolio-closing",
             start: "top 88%",
           },
         });
