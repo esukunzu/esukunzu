@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { projects } from "../data/projects";
+---
+<BaseLayout title="Work — esukunzu" description="Selected projects by Esukunzu.">
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="/">esukunzu<span style="color:var(--accent)">.</span></a><nav class="nav"><a href="/about/">ABOUT</a><a href="/contact/">CONTACT</a></nav></header>
+    <main>
+      <section class="hero" style="padding-bottom:80px">
+        <p class="eyebrow">A COLLECTION OF EXPERIMENTS & PROJECTS</p>
+        <h1>Selected <em>work.</em></h1>
+        <p class="intro">A growing collection of things I've designed, built, and explored.</p>
+      </section>
+      <div class="section-head"><h2>All projects</h2><span class="meta">{String(projects.length).padStart(2,"0")} PROJECTS</span></div>
+      <div class="project-list">
+        {projects.map((project) => <article class="project">
+          <div class="project-image">{project.image ? <img src={project.image} alt={project.title} loading="lazy" /> : <div class="project-placeholder">PROJECT IMAGE / COMING SOON</div>}</div>
+          <p class="meta">{project.category} · {project.year}</p><h3>{project.title}</h3><p>{project.description}</p>
+          <div class="tags">{project.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+          {(project.liveUrl || project.sourceUrl) && <div class="project-links">{project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">LIVE SITE ↗</a>}{project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noreferrer">SOURCE ↗</a>}</div>}
+        </article>)}
+      </div>
+    </main>
+    <footer><span>© {new Date().getFullYear()} ESUKUNZU</span><a href="/">BACK HOME ↗</a></footer>
+  </div>
+</BaseLayout>
