@@ -1,6 +1,8 @@
-name: Deploy to GitHub Pages
+name: Build and deploy Astro site
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
 
@@ -17,14 +19,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+      - name: Install dependencies
+        run: npm install
+      - name: Build Astro site
+        run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
     environment:

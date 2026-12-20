@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Dot Plus Field — esukunzu" description="An interactive dot-plus background experiment.">
+  <main class="dot-demo"><canvas id="dot-bg" aria-hidden="true"></canvas><div class="dot-demo-copy"><p class="eyebrow">INTERACTIVE STUDY / 001</p><h1>Move your cursor to<br /><em>reveal the field.</em></h1><p>A grid of quiet plus marks, hidden until your pointer draws near — then they zoom in, rotate, and warm to gold.</p><a href="/">BACK HOME ↗</a></div></main>
+  <script>
+    const canvas=document.querySelector("#dot-bg"),ctx=canvas.getContext("2d"),gap=34,arm=5,thickness=1.6,radius=150,cream={r:236,g:231,b:220},gold={r:201,g:162,b:90};
+    let dots=[],width=0,height=0,pointer={x:-9999,y:-9999},smooth={x:-9999,y:-9999};const dpr=Math.min(window.devicePixelRatio||1,2);
+    function build(){width=window.innerWidth;height=window.innerHeight;canvas.width=width*dpr;canvas.height=height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);dots=[];const cols=Math.ceil(width/gap)+1,rows=Math.ceil(height/gap)+1,ox=(width-(cols-1)*gap)/2,oy=(height-(rows-1)*gap)/2;for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)dots.push({x:ox+x*gap,y:oy+y*gap,reveal:0,gold:0});}
+    function render(){ctx.clearRect(0,0,width,height);smooth.x+=(pointer.x-smooth.x)*.12;smooth.y+=(pointer.y-smooth.y)*.12;for(const dot of dots){const dx=dot.x-smooth.x,dy=dot.y-smooth.y,dist=Math.hypot(dx,dy),influence=Math.max(0,1-dist/radius),target=influence*influence;dot.reveal+=(target-dot.reveal)*.16;dot.gold+=(target-dot.gold)*.14;if(dot.reveal<.004)continue;const a=dot.reveal,scale=1+dot.gold*1.1,rotation=dot.gold*Math.PI/2,length=arm*scale,half=thickness/2,rr=Math.round(cream.r+(gold.r-cream.r)*dot.gold),gg=Math.round(cream.g+(gold.g-cream.g)*dot.gold),bb=Math.round(cream.b+(gold.b-cream.b)*dot.gold);ctx.save();ctx.translate(dot.x,dot.y);ctx.rotate(rotation);if(dot.gold>.05){ctx.shadowColor="rgba("+gold.r+","+gold.g+","+gold.b+","+(a*dot.gold*.7)+")";ctx.shadowBlur=8*dot.gold;}ctx.fillStyle="rgba("+rr+","+gg+","+bb+","+a+")";ctx.fillRect(-length,-half,length*2,thickness);ctx.fillRect(-half,-length,thickness,length*2);ctx.restore();}requestAnimationFrame(render);}
+    window.addEventListener("pointermove",e=>{pointer.x=e.clientX;pointer.y=e.clientY;},{passive:true});window.addEventListener("pointerleave",()=>{pointer.x=-9999;pointer.y=-9999;});let resizeFrame;window.addEventListener("resize",()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(build);});build();requestAnimationFrame(render);
+  </script>
+</BaseLayout>
