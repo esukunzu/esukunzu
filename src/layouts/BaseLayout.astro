@@ -30,21 +30,10 @@ import "../styles/global.css";
 
       if (!reduceMotion) {
         gsap.from(".page-content > *", {
-          y: 18,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.09,
-          ease: "power3.out",
-          clearProps: "all"
+          y: 18, opacity: 0, duration: 0.85, stagger: 0.09,
+          ease: "power3.out", clearProps: "all"
         });
-
-        gsap.to(".grain", {
-          opacity: 0.05,
-          duration: 8,
-          ease: "none",
-          repeat: -1,
-          yoyo: true
-        });
+        gsap.to(".grain", { opacity: 0.05, duration: 8, ease: "none", repeat: -1, yoyo: true });
       }
 
       const updateProgress = () => {
@@ -66,7 +55,7 @@ import "../styles/global.css";
         const moveCursor = () => {
           cursorX += (mouseX - cursorX) * 0.16;
           cursorY += (mouseY - cursorY) * 0.16;
-          gsap.set(cursor, { x: cursorX, y: cursorY });
+          gsap.set(cursor, { x: cursorX - 16, y: cursorY - 16 });
           frame = requestAnimationFrame(moveCursor);
         };
         window.addEventListener("mousemove", (event) => {
@@ -74,7 +63,6 @@ import "../styles/global.css";
           mouseY = event.clientY;
         });
         moveCursor();
-
         document.querySelectorAll("a, button, .focus-item").forEach((element) => {
           element.addEventListener("mouseenter", () => cursor.classList.add("is-hover"));
           element.addEventListener("mouseleave", () => cursor.classList.remove("is-hover"));
@@ -85,22 +73,16 @@ import "../styles/global.css";
 
       if (!reduceMotion && transition) {
         gsap.fromTo(transition, { scaleY: 1, transformOrigin: "bottom" }, {
-          scaleY: 0,
-          duration: 0.65,
-          ease: "power2.inOut",
+          scaleY: 0, duration: 0.65, ease: "power2.inOut",
           onComplete: () => gsap.set(transition, { clearProps: "all" })
         });
-
         document.querySelectorAll('a[href^="/"]:not([target])').forEach((link) => {
           link.addEventListener("click", (event) => {
             const href = link.getAttribute("href");
             if (!href || href === window.location.pathname || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             gsap.to(transition, {
-              scaleY: 1,
-              transformOrigin: "top",
-              duration: 0.35,
-              ease: "power2.inOut",
+              scaleY: 1, transformOrigin: "top", duration: 0.35, ease: "power2.inOut",
               onComplete: () => window.location.assign(href)
             });
           });
