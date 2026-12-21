@@ -10,6 +10,14 @@ import "../styles/global.css";
     <meta name="description" content={description} />
     <meta name="theme-color" content="#fafafa" />
     <title>{title}</title>
+    <script is:inline>
+      // Lets CSS hide content that GSAP will animate in. If the animation
+      // script fails to load, show everything after 4s instead of staying blank.
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.__animReady) document.documentElement.classList.remove("js");
+      }, 4000);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -19,16 +27,6 @@ import "../styles/global.css";
   </body>
 
   <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-    
+    import "../scripts/animations.ts";
   </script>
 </html>
