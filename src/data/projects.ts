@@ -19,7 +19,7 @@ export const projects: Project[] = [
     category: "Web Development",
     tags: ["Product design", "Web"],
     featured: true,
-    image: "/public/images/SYSTIM_LOGIN.png",
+    image: "/SYSTIM.png",
     liveUrl: "https://testing-tow.vercel.app",
   },
   
